@@ -1,0 +1,11 @@
+# 1.基础工具、平台
+## 1.tensorflow模型转换caffe模型
+- tensorflow与caffe的一些实现区别：https://blog.csdn.net/g11d111/article/details/79453846
+- 相关工具：
+  - 微软mmdnn
+- 裁剪后的vgg16的tensorflow转caffe实现（已于寒武纪测试通过）：https://github.com/glqglq/ModelCompression/blob/master/code/ckpt__caffe.py
+# 2.模型压缩相关
+## 2.0综述
+- luckygong的综述：http://blog.luckygong.cn/modelcompression/2019/04/30/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%8E%8B%E7%BC%A9%E7%BB%BC%E8%BF%B0/
+## 2.1知识蒸馏相关
+- 科技wei项目：https://github.com/glqglq/ModelCompression
