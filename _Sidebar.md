@@ -1,4 +1,4 @@
-* [0.深度学习、CV相关]
+* [0.深度学习、CV相关](https://github.com/glqglq/edge_intelligence_wiki/wiki/0.%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E3%80%81CV%E7%9B%B8%E5%85%B3)
 ** 0.1深度学习
 ** 0.2机器学习
 ** 0.3CV
