@@ -1,3 +1,4 @@
+# 基本GAN
 - 模型：由生成器generator和判别器disciminator组成，二者互相对抗（敌人）、学习（朋友），要求D走在G前面。
   - generator是NN，输入向量（可是随机、可是有意义的）经过generator生成代表图像、句子的高维向量。输入的每个dimension代表生成器生成图像的某些特征。
   - discriminator是NN，输入图像or句子经过discriminator生成数值，数值越高代表生成的越真实，其用于判断输入图像or句子是generator生成的还是真实的。
@@ -19,8 +20,19 @@
 
 - Structured Learning：区别与回归、分类，其输出是sequence、matrix、graph、tree，可以视为one-shot/zero-shot learning。
 
-- Conditional GAN：
-  - 模型：除了从normal distribution采样出来的输入z输入G，还增加一个确定的输入c；D输入除了G的输出x，还增加了一个确定的输入c。有两种架构：
-  - 损失函数：
-    - Loss1：判断输入x是否是真实的。
-    - Loss2：判断输入c和x是不是对应关系。
+- 应用：视频增强、文本生成、图像生成、超分、声音去噪
+
+# Conditional GAN：
+- 模型：除了从normal distribution采样出来的输入z输入G，还增加一个确定的输入c；D输入除了G的输出x，还增加了一个确定的输入c。有两种架构：
+  ![conditional](https://user-images.githubusercontent.com/11147163/80503468-7c396700-89a4-11ea-9358-73598605fcda.PNG)
+- 损失函数：
+  - Loss1：判断输入x是否是真实的。
+  - Loss2：判断输入c和x是不是对应关系。
+
+# Stack GAN
+- 两个GAN叠加，一次生成不好就两次
+![Stack Gan](https://user-images.githubusercontent.com/11147163/80506307-f8817980-89a7-11ea-9954-559c8432cdd5.PNG)
+
+
+# 参考资料
+- 李宏毅《GAN》 [视频](https://www.bilibili.com/video/BV1Up411R7Lk)
