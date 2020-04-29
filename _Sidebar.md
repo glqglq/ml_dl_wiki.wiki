@@ -1,14 +1,3 @@
-* [0.深度学习、CV相关](https://github.com/glqglq/edge_intelligence_wiki/wiki/0.%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E3%80%81CV%E7%9B%B8%E5%85%B3)
-    * 0.1深度学习
-    * 0.2机器学习
-    * 0.3CV
-* [1.基础工具、平台](https://github.com/glqglq/edge_intelligence_wiki/wiki/1.%E5%9F%BA%E7%A1%80%E5%B7%A5%E5%85%B7%E3%80%81%E5%B9%B3%E5%8F%B0)
-    * 1.1tensorflow模型转换caffe模型
-* [2.模型压缩相关](https://github.com/glqglq/edge_intelligence_wiki/wiki/2.%E6%B7%B1%E5%BA%A6%E6%A8%A1%E5%9E%8B%E5%8E%8B%E7%BC%A9%E7%9B%B8%E5%85%B3)
-    * 2.1综述文章
-    * 2.2知识蒸馏相关
-        * 2.2.1相关论文
-        * 2.2.2相关实现
-    * 2.3剪枝相关
-        * 2.3.1相关论文
-        * 2.3.2相关实现
+* [机器学习、深度学习](https://github.com/glqglq/ml_dl_wiki/wiki/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E3%80%81%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0)
+* [GAN](https://github.com/glqglq/ml_dl_wiki/wiki/GAN)
+* 模型压缩加速
