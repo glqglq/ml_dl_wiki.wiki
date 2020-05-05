@@ -15,3 +15,10 @@
   - 搜索问题建模：各层channel的候选数为8的倍数，st MAC小于某值。
   - 搜索结构：训练once-for-all网络，参数共享，每轮训练都取一种网络结构训练。前几个channel梯度更新频繁，所以他们是较重要的参数。接下来eval所有结构的网络既可。
 
+# Compressing GANs using Knowledge Distillation
+- Motivation：
+  - 领域存在问题：
+    - GAN计算、存储复杂度高，边缘设备受限，难以部署到边缘设备。
+    - GAN过参数化
+- Method：
+  - MSE损失，使得学生网络的G的输出近似教师网络的G的输出。
