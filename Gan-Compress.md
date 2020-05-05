@@ -7,7 +7,11 @@
     - CycleGAN剪枝：直接修改GAN算法，只适用于CycleGAN。
     - unConditional GAN知识蒸馏：只适用于unConditional GAN。
     - 每层减少一定比例通道方法进行GAN学生网络结构设计效果不好。
+    - 对cGAN分解卷积核效果不好，图像效果差。对于Resnet作为生成器，resblock可以无损分解，上采样层就不能。
 - Method：
   - unpaired training变为paired training：将教师网络生成的图视为groud-truth数据，unpaired数据变为paired数据，使得训练更加稳定，结果更佳。
   - 学生网络使用教师网络的D。
-  - 中间层知识蒸馏：不能使用逻辑层蒸馏，G的输出是图片，其中没有太多有效信息。使用Fitnets方法学习中间层。
+  - 中间层知识蒸馏：G的输出是图片，其中没有太多有效信息，遂不能使用逻辑层蒸馏。使用Fitnets方法学习中间层。
+  - 搜索问题建模：各层channel的候选数为8的倍数，st MAC小于某值。
+  - 搜索结构：训练once-for-all网络，参数共享，每轮训练都取一种网络结构训练。前几个channel梯度更新频繁，所以他们是较重要的参数。接下来eval所有结构的网络既可。
+
