@@ -1,1 +1,13 @@
-# 
+# GAN Compression: Efficient Architectures for Interactive Conditional GANs
+- Motivation：
+  - 领域存在问题：
+    - cGAN比CNN的计算复杂度高1-2个数量级，边缘设备受限，难以部署到边缘设备
+    - 由于GAN的难以训练（训练不稳定，特别是unpaired）、结构与CNN不同，所以不能将CNN的压缩方法直接拿过来。
+  - 现有方法存在的问题：
+    - CycleGAN剪枝：直接修改GAN算法，只适用于CycleGAN。
+    - unConditional GAN知识蒸馏：只适用于unConditional GAN。
+    - 每层减少一定比例通道方法进行GAN学生网络结构设计效果不好。
+- Method：
+  - unpaired training变为paired training：将教师网络生成的图视为groud-truth数据，unpaired数据变为paired数据，使得训练更加稳定，结果更佳。
+  - 学生网络使用教师网络的D。
+  - 中间层知识蒸馏：不能使用逻辑层蒸馏，G的输出是图片，其中没有太多有效信息。使用Fitnets方法学习中间层。
