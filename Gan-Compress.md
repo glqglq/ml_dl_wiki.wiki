@@ -22,3 +22,10 @@
     - GAN过参数化
 - Method：
   - MSE损失，使得学生网络的G的输出近似教师网络的G的输出。
+
+# Co-Evolutionary Compression for Unpaired Image Translation
+- Motivation：
+  - 领域存在问题：
+    - cGAN比CNN的计算复杂度高1-2个数量级，边缘设备受限，难以部署到边缘设备。
+  - 现有方法存在问题：
+    - 现有压缩方法难以运用到GAN。
