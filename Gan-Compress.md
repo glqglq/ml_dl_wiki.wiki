@@ -1,4 +1,4 @@
-# GAN Compression: Efficient Architectures for Interactive Conditional GANs
+# [CVPR-2020]GAN Compression: Efficient Architectures for Interactive Conditional GANs
 - Motivation：
   - 领域存在问题：
     - cGAN比CNN的计算复杂度高1-2个数量级，边缘设备受限，难以部署到边缘设备
@@ -46,3 +46,8 @@
     ![](https://user-images.githubusercontent.com/11147163/81475295-cee50f80-923d-11ea-938a-5667b2b62a30.png)
     - 算法：通过适应度公式来找到种群（模型结构集合）中最高适应值的个体（模型结构），然后将G1、G2中最优秀的个体进行交换，再进行训练，以此迭代。
     ![](https://user-images.githubusercontent.com/11147163/81475498-3780bc00-923f-11ea-992f-a2f8365cf011.png)
+
+
+# [AAAI-2020]Distilling portable Generative Adversarial Networks for Image Translation
+- Motivation：
+  - 
