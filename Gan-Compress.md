@@ -34,11 +34,11 @@
       - gan的判别器在推理时丢弃
       - 生成器输出维度高，难以判定好坏
     - 直接用学生网络G输出近似教师网络G输出的缺点：
-      - 难以进行风格迁移，难以衡量风格差异。
+      - 难以进行风格迁移，难以衡量风格差异。比如，一个“斑马”，不管是有5条还是8条白色条纹，都可以看成是成功的风格迁移
 - Method：
   - 最小化教师、学生生成器经过教师判别器的输出loss：判别器有很强的domain判别能力，测量教师、学生生成图像的差异。
   ![](https://user-images.githubusercontent.com/11147163/81472993-575bb400-922e-11ea-9c5a-fc1ce904f73e.png)
-  - cycle一致性：
+  - 最小化循环一致性loss：
   ![](https://user-images.githubusercontent.com/11147163/81473013-807c4480-922e-11ea-85ff-26336d09066f.png)
   - 同时压缩cyclegan里的两个G：避免训练不稳定。
   ![](https://user-images.githubusercontent.com/11147163/81473558-db636b00-9231-11ea-9a4c-fdf4628cc9a3.png)
@@ -46,5 +46,5 @@
     - 适应度公式（卷积核重要性评估）：
     ![](https://user-images.githubusercontent.com/11147163/81475006-eae7b180-923b-11ea-8d12-19a40fe37333.png)
     ![](https://user-images.githubusercontent.com/11147163/81475295-cee50f80-923d-11ea-938a-5667b2b62a30.png)
-    - 算法：
+    - 算法：通过适应度公式来找到种群（模型结构集合）中最高适应值的个体（模型结构），然后将G1、G2中最优秀的个体进行交换，再进行训练，以此迭代。
     ![](https://user-images.githubusercontent.com/11147163/81475498-3780bc00-923f-11ea-992f-a2f8365cf011.png)
