@@ -18,6 +18,8 @@
   - 为啥不用Variational autoencoder（exp(alpha)*e+m）？——
   - discriminator为啥不自己做？——可以自己做，判别图片是否real能学习到像素点之间的关系。但是数据集只有real的图片，没有fake图片，很难找负例。
 
+- Metric：
+  - Inception Score：https://www.jiqizhixin.com/articles/2019-01-10-18
 - Structured Learning：区别与回归、分类，其输出是sequence、matrix、graph、tree，可以视为one-shot/zero-shot learning。
 
 - 应用：视频增强、文本生成、图像生成、超分、声音去噪
