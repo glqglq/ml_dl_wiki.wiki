@@ -29,3 +29,15 @@
     - cGAN比CNN的计算复杂度高1-2个数量级，边缘设备受限，难以部署到边缘设备。
   - 现有方法存在问题：
     - 现有压缩方法难以运用到GAN。
+      - gan的判别器在推理时丢弃
+      - 生成器输出维度高，难以判定好坏
+    - 直接用学生网络G输出近似教师网络G输出的缺点：
+      - 难以进行风格迁移，难以衡量风格差异。
+- Method：
+  - 最小化教师、学生生成器经过教师判别器的输出loss：判别器有很强的domain判别能力，测量教师、学生生成图像的差异。
+  ![](https://user-images.githubusercontent.com/11147163/81472993-575bb400-922e-11ea-9c5a-fc1ce904f73e.png)
+  - cycle一致性：
+  ![](https://user-images.githubusercontent.com/11147163/81473013-807c4480-922e-11ea-85ff-26336d09066f.png)
+  - 同时压缩cyclegan里的两个G：避免训练不稳定。
+  ![](https://user-images.githubusercontent.com/11147163/81473558-db636b00-9231-11ea-9a4c-fdf4628cc9a3.png)
+  - 
