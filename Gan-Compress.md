@@ -40,4 +40,5 @@
   ![](https://user-images.githubusercontent.com/11147163/81473013-807c4480-922e-11ea-85ff-26336d09066f.png)
   - 同时压缩cyclegan里的两个G：避免训练不稳定。
   ![](https://user-images.githubusercontent.com/11147163/81473558-db636b00-9231-11ea-9a4c-fdf4628cc9a3.png)
-  - 
+  - 卷积核重要性评估：
+  ![](https://user-images.githubusercontent.com/11147163/81475006-eae7b180-923b-11ea-8d12-19a40fe37333.png)
