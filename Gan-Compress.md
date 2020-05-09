@@ -1,5 +1,3 @@
-
-***
 # GAN Compression: Efficient Architectures for Interactive Conditional GANs
 - Motivation：
   - 领域存在问题：
@@ -25,7 +23,7 @@
 - Method：
   - MSE损失，使得学生网络的G的输出近似教师网络的G的输出。
 
-# Co-Evolutionary Compression for Unpaired Image Translation
+# [ICCV-2019]Co-Evolutionary Compression for Unpaired Image Translation
 - Motivation：
   - 领域存在问题：
     - cGAN比CNN的计算复杂度高1-2个数量级，边缘设备受限，难以部署到边缘设备。
@@ -40,10 +38,10 @@
   ![](https://user-images.githubusercontent.com/11147163/81472993-575bb400-922e-11ea-9c5a-fc1ce904f73e.png)
   - 最小化循环一致性loss：
   ![](https://user-images.githubusercontent.com/11147163/81473013-807c4480-922e-11ea-85ff-26336d09066f.png)
-  - 同时压缩cyclegan里的两个G：避免训练不稳定。
+  - 同时压缩cyclegan里的两个G：对于两个的图像域互相转换，两个生成器一般有相同的网络结构和参数量，如果只优化其中一个生成器会导致网络训练过程不稳定，所以提出同时优化两个生成器，这样也可以节省计算时间和资源。
   ![](https://user-images.githubusercontent.com/11147163/81473558-db636b00-9231-11ea-9a4c-fdf4628cc9a3.png)
   - 使用遗传算法来挑选G：
-    - 适应度公式（卷积核重要性评估）：
+    - 适应度公式（卷积核重要性评估）：对网络进行二值编码，一个G被编码成一个二值编码串，每一位就是网络的每一个通道，值为0即吧这个通道去除。
     ![](https://user-images.githubusercontent.com/11147163/81475006-eae7b180-923b-11ea-8d12-19a40fe37333.png)
     ![](https://user-images.githubusercontent.com/11147163/81475295-cee50f80-923d-11ea-938a-5667b2b62a30.png)
     - 算法：通过适应度公式来找到种群（模型结构集合）中最高适应值的个体（模型结构），然后将G1、G2中最优秀的个体进行交换，再进行训练，以此迭代。
