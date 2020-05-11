@@ -65,10 +65,12 @@
     - 蒸馏：适用于分类，gan压缩需要重新设计。
 - Method：
   - 用判别器来抽取教师、学生网络的特征，将抽取出的特征输入L2损失：判别器能捕捉到目标域的manifold，这相比于直接学习G生成的图像，更像学习soft target，当然也要考虑hard target。
+
   ![](https://user-images.githubusercontent.com/11147163/81527759-b84dce00-938d-11ea-922f-240d1605e134.png)
   ![](https://user-images.githubusercontent.com/11147163/81527551-280f8900-938d-11ea-9145-981717ce4561.png)
   ![](https://user-images.githubusercontent.com/11147163/81527796-c996da80-938d-11ea-8518-3c6fb999befe.png)
   - 教师G生成的图片作为真实图片，用Triplet Loss来训练学生D：
+
   ![](https://user-images.githubusercontent.com/11147163/81528635-bdac1800-938f-11ea-9c2d-e5167056bea8.png)
   ![](https://user-images.githubusercontent.com/11147163/81528676-d6b4c900-938f-11ea-91fa-93928f966fdf.png)
   - 整体损失：
