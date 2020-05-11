@@ -50,4 +50,27 @@
 
 # [AAAI-2020]Distilling portable Generative Adversarial Networks for Image Translation
 - Motivation：
-  - 
+  - 领域存在问题：
+    - cGAN比CNN的计算复杂度高1-2个数量级，边缘设备受限，难以部署到边缘设备。
+  - 现有方法存在问题：
+    - 现有压缩方法难以运用到GAN。
+      - 参数量大，难以检测判定冗余。
+      - 无监督，没有ground truth的样本。
+      - 由G和D组成，训练loss的min-max来优化模型。
+    - Compressing Gans using KD：
+      - 只针对noise-image问题。
+      - 没有进行D蒸馏，GAN由G和D组成，该方法没考虑D。
+      - MSE丢失高频内容（high-frequency content），使得图像纹理超光滑（oversmooth textures.）。
+    - 剪枝量化：需要硬件加速。
+    - 蒸馏：适用于分类，gan压缩需要重新设计。
+- Method：
+  - 用判别器来抽取教师、学生网络的特征，将抽取出的特征输入L2损失：判别器能捕捉到目标域的manifold，这相比于直接学习G生成的图像，更像学习soft target，当然也要考虑hard target。
+  ![](https://user-images.githubusercontent.com/11147163/81527759-b84dce00-938d-11ea-922f-240d1605e134.png)
+  ![](https://user-images.githubusercontent.com/11147163/81527551-280f8900-938d-11ea-9145-981717ce4561.png)
+  ![](https://user-images.githubusercontent.com/11147163/81527796-c996da80-938d-11ea-8518-3c6fb999befe.png)
+  - 教师G生成的图片作为真实图片，用Triplet Loss来训练学生D：
+  ![](https://user-images.githubusercontent.com/11147163/81528635-bdac1800-938f-11ea-9c2d-e5167056bea8.png)
+  ![](https://user-images.githubusercontent.com/11147163/81528676-d6b4c900-938f-11ea-91fa-93928f966fdf.png)
+  - 整体损失：
+  ![](https://user-images.githubusercontent.com/11147163/81529231-fc8e9d80-9390-11ea-9f4b-b2271e57b912.png)
+  ![](https://user-images.githubusercontent.com/11147163/81529284-247e0100-9391-11ea-999d-ddb6ab2ef9b3.png)
