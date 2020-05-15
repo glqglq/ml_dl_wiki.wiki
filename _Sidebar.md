@@ -6,3 +6,5 @@
   * [参数剪枝相关研究](https://github.com/glqglq/ml_dl_wiki/wiki/%E5%8F%82%E6%95%B0%E5%89%AA%E6%9E%9D%E7%9B%B8%E5%85%B3%E7%A0%94%E7%A9%B6)
   * [知识蒸馏相关研究](https://github.com/glqglq/ml_dl_wiki/wiki/%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F%E7%9B%B8%E5%85%B3%E7%A0%94%E7%A9%B6)
   * [量化共享相关研究](https://github.com/glqglq/ml_dl_wiki/wiki/%E9%87%8F%E5%8C%96%E5%85%B1%E4%BA%AB%E7%9B%B8%E5%85%B3%E7%A0%94%E7%A9%B6)
+  * [硬件、框架加速相关研究
+](https://github.com/glqglq/ml_dl_wiki/wiki/%E7%A1%AC%E4%BB%B6%E3%80%81%E6%A1%86%E6%9E%B6%E5%8A%A0%E9%80%9F%E7%9B%B8%E5%85%B3%E7%A0%94%E7%A9%B6)
