@@ -1,0 +1,3 @@
+- [PyTorch 的 Autograd](https://blog.csdn.net/byron123456sfsfsfa/article/details/92210253)
+- [pytorch学习经验(一) detach, requires_grad和volatile](https://www.jianshu.com/p/f1bd4ff84926)
+- [Pytorch 中的 Tensor , Variable & Parameter](https://www.jianshu.com/p/cb739922ce88)
