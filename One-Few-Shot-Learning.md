@@ -13,6 +13,7 @@
 ## Recognition by Shrinking and Hallucinating Features
 - [笔记1](https://blog.csdn.net/qq_36104364/article/details/107534841)
 - [笔记2](https://blog.csdn.net/qq_36104364/article/details/106121741)
+##  [Learning via Saliency-guided Hallucination](https://blog.csdn.net/qq_36104364/article/details/106523254)
 
 # embedding(metric-learning) based
 - 将数据转移到低维embedding空间，根据其embedding的距离来分类。
