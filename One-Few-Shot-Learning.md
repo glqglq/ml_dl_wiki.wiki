@@ -14,6 +14,9 @@
 - [笔记1](https://blog.csdn.net/qq_36104364/article/details/107534841)
 - [笔记2](https://blog.csdn.net/qq_36104364/article/details/106121741)
 ##  [Learning via Saliency-guided Hallucination](https://blog.csdn.net/qq_36104364/article/details/106523254)
+## [Low-Shot Learning from Imaginary Data](https://blog.csdn.net/qq_36104364/article/details/106590394)
+## A Maximum-Entropy Patch Sampler
+## [Image Deformation Meta-Networks](https://www.pianshen.com/article/38101316094/)
 
 # embedding(metric-learning) based
 - 将数据转移到低维embedding空间，根据其embedding的距离来分类。
