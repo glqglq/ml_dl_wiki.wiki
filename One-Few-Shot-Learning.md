@@ -1,6 +1,7 @@
 # 定义
-- few shot learning：
-- meta learning：
+- few shot learning：属于迁移学习，大部分方法属于meta learning。
+- meta learning：  
+![image](https://user-images.githubusercontent.com/11147163/94559902-7e298e00-0294-11eb-8353-b026b9e27ff4.png)
 - transfer learning/finetune：通过训练一系列任务（大数据量）来学习知识，将知识转移到同一domain的任务（小数据量）上。
 - self supervised learning：
 
