@@ -20,5 +20,12 @@
     - 输入Lembedding：N×k_1。假设统计后发现待翻译句子最长是10个单词，那么编码器输入是10x512，额外填充的512维向量可以采用固定的标志编码得到。
     - 位置embedding：由于transformer内部没有类似RNN的循环结构，没有捕捉顺序序列的能力。position encoding向量表示两个单词i和j之间的距离。
       - 网络自己学习：pos_embedding = nn.Parameter(torch.randn(bs, N, 512))
-      - 定义规则（sin-cos规则）：pos即0~N，i是0-511。将向量的512维度切分为奇数行和偶数行，偶数行采用sin函数编码，奇数行采用cos函数编码，然后按照原始行号拼接。
-      ![image](https://user-images.githubusercontent.com/11147163/109593451-f51cc880-7b4b-11eb-9b18-050a2f66f40f.png)
+      - 定义规则（sin-cos规则）：
+        - 方法：pos即0~N，i是0-511。将向量的512维度切分为奇数行和偶数行，偶数行采用sin函数编码，奇数行采用cos函数编码，然后按照原始行号拼接。能够扩展到未知的序列长度。
+        - 图示：
+        ![image](https://user-images.githubusercontent.com/11147163/109593451-f51cc880-7b4b-11eb-9b18-050a2f66f40f.png)
+        - why work：
+        sin和cos的如下特性：
+        ![image](https://user-images.githubusercontent.com/11147163/109596573-7e82c980-7b51-11eb-9f50-fb5ae7c2311e.png)
+        ![image](https://user-images.githubusercontent.com/11147163/109596667-ab36e100-7b51-11eb-9735-47143bb60966.png)
+        假设k=1，那么下一个位置的编码向量可以由前面的编码向量线性表示，等价于以一种非常容易学会的方式告诉了网络单词之间的绝对位置，让模型能够轻松学习到相对位置信息。
