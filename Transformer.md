@@ -14,6 +14,7 @@
   - 长依赖信息丢失问题，顺序计算过程中信息会丢失，虽然LSTM号称有缓解，但是无法彻底解决
 - 结构：
   ![image](https://user-images.githubusercontent.com/11147163/109598337-0f5aa480-7b54-11eb-99ca-adadff8f5de1.png)
+  ![image](https://user-images.githubusercontent.com/11147163/109598459-4b8e0500-7b54-11eb-898a-77dfa5d48a0c.png)
   ![image](https://user-images.githubusercontent.com/11147163/109592654-9276fd00-7b4a-11eb-957d-1974b97a57f4.png)
 - 前向：
   - encoder-输入：N×1。
