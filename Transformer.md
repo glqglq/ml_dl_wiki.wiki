@@ -55,3 +55,5 @@
   - decoder-前馈神经网络层：全连接。N×k_3。
   - decoder-残差：
   - decoder-layer norm：
+  - decoder-fc：
+  - decoder-softmax:
