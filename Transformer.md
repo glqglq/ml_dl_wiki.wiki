@@ -16,8 +16,8 @@
   ![image](https://user-images.githubusercontent.com/11147163/109598337-0f5aa480-7b54-11eb-99ca-adadff8f5de1.png)
   ![image](https://user-images.githubusercontent.com/11147163/109592654-9276fd00-7b4a-11eb-957d-1974b97a57f4.png)
 - 前向：
-  - 输入：N×1。
-  - embedding：N×k_1。
+  - encoder-输入：N×1。
+  - encoder-embedding：N×k_1。
     - 输入Lembedding：N×k_1。假设统计后发现待翻译句子最长是10个单词，那么编码器输入是10x512，额外填充的512维向量可以采用固定的标志编码得到。
     - 位置embedding：N×K_1。由于transformer内部没有类似RNN的循环结构，没有捕捉顺序序列的能力。position encoding向量表示两个单词i和j之间的距离。
       - 网络自己学习：pos_embedding = nn.Parameter(torch.randn(bs, N, 512))
@@ -30,13 +30,26 @@
         ![image](https://user-images.githubusercontent.com/11147163/109596573-7e82c980-7b51-11eb-9f50-fb5ae7c2311e.png)
         ![image](https://user-images.githubusercontent.com/11147163/109596667-ab36e100-7b51-11eb-9735-47143bb60966.png)
         假设k=1，那么下一个位置的编码向量可以由前面的编码向量线性表示，等价于以一种非常容易学会的方式告诉了网络单词之间的绝对位置，让模型能够轻松学习到相对位置信息。
-  - 自注意力层：N×k_2。
+  - encoder-自注意力层：N×k_2。
     - 方法：将q1和所有的k进行相似性计算，然后除以维度的平方根(论文中是64)使得梯度更加稳定。多头注意力机制类似于分组操作，将输入X分别输入到8个attention层中，得到8个Z矩阵输出，最后对结果concat即可。
     - 图示：
     ![image](https://user-images.githubusercontent.com/11147163/109597239-d110b580-7b52-11eb-981c-61bc4bd3e98d.png)
     - why work：
       - 它扩展了模型专注于不同位置的能力。在上面的例子中，虽然每个编码都在z1中有或多或少的体现，但是它可能被实际的单词本身所支配。如果我们翻译一个句子，比如“The animal didn’t cross the street because it was too tired”，我们会想知道“it”指的是哪个词，这时模型的“多头”注意机制会起到作用。
       - 它给出了注意力层的多个“表示子空间",对于“多头”注意机制，有多个查询/键/值权重矩阵集(Transformer使用8个注意力头，因此我们对于每个编码器/解码器有8个矩阵集合)。
-  - 残差：N×k_2。
-  - layer norm：N×k_2。
-  - 前馈神经网络层：全连接。N×k_3。
+  - encoder-残差：N×k_2。
+  - encoder-layer norm：N×k_2。
+  - encoder-前馈神经网络层：全连接。N×k_3。
+  - decoder-输入：
+  - decoder-embedding：
+  - decoder-masked自注意力层：解码器内部的带有mask的MultiHeadAttention的qkv向量输入来自目标单词嵌入或者前一个解码器输出，三者是相同的。
+    - why mask：每次解码都会利用前面已经解码输出的所有单词嵌入信息，这个测试过程是没有问题，但是训练时候我肯定不想采用上述顺序解码类似rnn即一个一个目标单词嵌入向量顺序输入训练，肯定想采用类似编码器中的矩阵并行算法，一步就把所有目标单词预测出来。要实现这个功能就可以参考编码器的操作，把目标单词嵌入向量组成矩阵一次输入即可，但是在解码am时候，不能利用到后面单词a和student的目标单词嵌入向量信息，否则这就是作弊(测试时候不可能能未卜先知)。
+    - 方法：引入mask，目的是构成下三角矩阵，右上角全部设置为负无穷(相当于忽略)，从而实现当解码第一个字的时候，第一个字只能与第一个字计算相关性，当解出第二个字的时候，只能计算出第二个字与第一个字和第二个字的相关性。具体是：在解码器中，自注意力层只被允许处理输出序列中更靠前的那些位置，在softmax步骤前，它会把后面的位置给隐去（把它们设为-inf）。
+  - decoder-残差：
+  - decoder-layer norm：
+  - decoder-自注意力层：MultiHeadAttention的qkv向量中的kv来自最后一层编码器的输入，而q来自带有mask的MultiHeadAttention模块的输出。
+  - decoder-残差：
+  - decoder-layer norm：
+  - decoder-前馈神经网络层：全连接。N×k_3。
+  - decoder-残差：
+  - decoder-layer norm：
