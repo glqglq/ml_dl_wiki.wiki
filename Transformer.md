@@ -57,3 +57,19 @@
   - decoder-layer norm：
   - decoder-fc：
   - decoder-softmax:
+# Vi Transformer
+- Motivation：
+  - 一些替换cnn的attention网络模型加了一些模块没有很好的拓展性（scaled effictively）。
+- Method：
+  - 结构：
+  ![image](https://user-images.githubusercontent.com/11147163/109613654-6bc9be00-7b6c-11eb-8b7d-8fe676b8e027.png)
+  - 输入：(h,w,c)输入图像reshape为(hw/pp,ppc)，其中pp为patch的像素量，切为hw/pp个小块（word），图像patch可以替换为CNN的中间层特征图。
+  - pos emb：使用1D位置embedding不用2D的，因为2D也不会提点。
+  - token：其transformer的输出表达输入到mlp里，作为最后的决策依据。
+  - fine-tune：在后续处理更大尺寸图片时，每个Patch的尺寸不变，序列长度增加。position embedding插值处理。
+- Exp：
+  - comparsion to sota：达到sota，还能节约训练资源和时间。当用中小数据集（imagenet等）pretrain的时候ViT表现比当前sota差，由于其缺少平移不变性、获取局部信息的能力。大数据集（14M-300M）时反之。
+  - pretraining data requirements：当用中小数据集pretrain的时候，大ViT模型表现比小ViT模型差，用大数据集时反之。
+  - scaling study：Vision Transformer 在性能 / 算力权衡中显著优于 ResNet。hybird版本在小模型更好，大模型和ViT差不多了。
+  - INSPECTING VISION TRANSFORMER：更近的patch有更相似的pos emb，同行/列的patch有更相似的pos emb，大网络的sin结构是明显的（？）。
+- Advantage：transformer很少修改。
