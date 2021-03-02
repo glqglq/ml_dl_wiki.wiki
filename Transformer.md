@@ -71,5 +71,5 @@
   - comparsion to sota：达到sota，还能节约训练资源和时间。当用中小数据集（imagenet等）pretrain的时候ViT表现比当前sota差，由于其缺少平移不变性、获取局部信息的能力。大数据集（14M-300M）时反之。
   - pretraining data requirements：当用中小数据集pretrain的时候，大ViT模型表现比小ViT模型差，用大数据集时反之。
   - scaling study：Vision Transformer 在性能 / 算力权衡中显著优于 ResNet。hybird版本在小模型更好，大模型和ViT差不多了。
-  - INSPECTING VISION TRANSFORMER：更近的patch有更相似的pos emb，同行/列的patch有更相似的pos emb，大网络的sin结构是明显的（？）。
+  - INSPECTING VISION TRANSFORMER：更近的patch有更相似的pos emb，同行/列的patch有更相似的pos emb，大网络的sin结构是明显的（？）。自注意力使得可以得到低层图像信息。
 - Advantage：transformer很少修改。
