@@ -81,7 +81,7 @@
   ![image](https://user-images.githubusercontent.com/11147163/113268290-cf7d0d80-9309-11eb-8bef-36e6b0037932.png)
   - 和文本比，图像有高像素scale，现有的视觉transformer中，token是固定的scale。
 - Method：
-  - 结构：一张图划分为若干个window，每个window有M*M个patch。
+  - 结构：一张图划分为若干个window，每个window有M*M个patch。每个window都有固定数目的patch，因此复杂性和图像大小成线性关系（主要看能分为多少个patch）。
 
   ![image](https://user-images.githubusercontent.com/11147163/113259901-3dbcd280-9300-11eb-95e0-48e182effc94.png)
   - hierarchical：上层patch多，下层patch少。merging layer实现，它将每2*2的patch都concate成一个新patch，再进行映射，使得patch数据量减半，数据量变化：C->4*C->2*C。
