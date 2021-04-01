@@ -84,7 +84,7 @@
   - 结构：一张图划分为若干个window，每个window有M*M个patch。
 
   ![image](https://user-images.githubusercontent.com/11147163/113259901-3dbcd280-9300-11eb-95e0-48e182effc94.png)
-  - hierarchical：上层patch多，下层patch少。merging layer实现，它将每2*2的patch都concate成一个新patch。
+  - hierarchical：上层patch多，下层patch少。merging layer实现，它将每2*2的patch都concate成一个新patch，再进行映射，使得patch数据量减半，数据量变化：C->4*C->2*C。
 
   ![image](https://user-images.githubusercontent.com/11147163/113270430-0a804080-930c-11eb-8471-29571bccee9c.png)
   - sifted：解决window-based self-attention缺少window之间的联系。向左上移动图像即可。方法介绍、复杂度分析如下：
