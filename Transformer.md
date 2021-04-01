@@ -73,3 +73,16 @@
   - scaling study：Vision Transformer 在性能 / 算力权衡中显著优于 ResNet。hybird版本在小模型更好，大模型和ViT差不多了。
   - INSPECTING VISION TRANSFORMER：更近的patch有更相似的pos emb，同行/列的patch有更相似的pos emb，大网络的sin结构是明显的（？）。自注意力使得可以得到低层图像信息。
 - Advantage：transformer很少修改。
+
+# Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+- Motivation:
+  - 和文本比，图像具有高分辨率，现有的视觉transformer中，有一些dense prediction任务在做像素级别的预测，如分割，这使得vi transformer很难做，因为全局细粒度self-attention复杂度相对于图像尺寸是平方级别的。
+  ![image](https://user-images.githubusercontent.com/11147163/113268290-cf7d0d80-9309-11eb-8bef-36e6b0037932.png)
+  - 和文本比，图像有高像素scale，现有的视觉transformer中，token是固定的scale。
+- Method：
+  - 结构：一张图划分为若干个window，每个window有M*M个patch。
+  ![image](https://user-images.githubusercontent.com/11147163/113259901-3dbcd280-9300-11eb-95e0-48e182effc94.png)
+  - hierarchical：上层patch多，下层patch少。merging layer实现，它将每2*2的patch都concate成一个新patch。
+  - sifted：解决window-based self-attention缺少window之间的联系。向左上移动图像即可。方法介绍、复杂度分析如下：
+  ![image](https://user-images.githubusercontent.com/11147163/113269289-e2441200-930a-11eb-93f3-d91323720eb7.png)
+  ![image](https://user-images.githubusercontent.com/11147163/113270043-a78ea980-930b-11eb-9373-f31026aa1739.png)
