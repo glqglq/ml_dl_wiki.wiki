@@ -85,6 +85,8 @@
 
   ![image](https://user-images.githubusercontent.com/11147163/113259901-3dbcd280-9300-11eb-95e0-48e182effc94.png)
   - hierarchical：上层patch多，下层patch少。merging layer实现，它将每2*2的patch都concate成一个新patch。
+
+  ![image](https://user-images.githubusercontent.com/11147163/113270430-0a804080-930c-11eb-8471-29571bccee9c.png)
   - sifted：解决window-based self-attention缺少window之间的联系。向左上移动图像即可。方法介绍、复杂度分析如下：
 
   ![image](https://user-images.githubusercontent.com/11147163/113269289-e2441200-930a-11eb-93f3-d91323720eb7.png)
