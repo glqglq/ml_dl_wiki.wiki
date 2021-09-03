@@ -3,6 +3,8 @@
   - generator是NN，输入向量（可是随机、可是有意义的）经过generator生成代表图像、句子的高维向量。输入的每个dimension代表生成器生成图像的某些特征。
   - discriminator是NN，输入图像or句子经过discriminator生成数值，数值越高代表生成的越真实，其用于判断输入图像or句子是generator生成的还是真实的。
 - 损失函数：交叉熵损失。
+  - [推导1：极大似然和KL散度的关系](https://zhuanlan.zhihu.com/p/29837245)
+  - [推导2：G固定D的最优点最优值推导、D固定G的最优点最优值推导、loss和JS散度的关系](https://www.cnblogs.com/kk17/p/10046884.html)
 - 算法：
   - 初始化生成器、判别器为G、D。
   - 在每轮执行：
